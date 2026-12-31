@@ -4,7 +4,7 @@ outline: deep
 
 # Person
 
-Random identity-like values: gender, names, email, and a bundled `Person` object.
+Random identity-like values: gender, names, email, phone numbers, and a bundled `Person` object.
 
 ## `gender`
 
@@ -62,6 +62,22 @@ dunna.person.email({ domain: 'example.com' });
 | -------- | ----------------------------- | ---------------------------------------------------------- | ------- |
 | `gender` | `'male' \| 'female' \| 'any'` | Influences first name                                      | `'any'` |
 | `domain` | `string`                      | Fixed domain; if omitted, a random common provider is used | —       |
+
+## `phoneNumber`
+
+Returns a phone number as a string. The default uses the
+[fictional 555-0100 through 555-0199 range](https://nanpa.com/numbering/555-line-numbers).
+
+```ts
+dunna.person.phoneNumber(); // e.g. '+1 (202) 555-0142'
+dunna.person.phoneNumber({ format: '202.555.01##' }); // e.g. '202.555.0107'
+```
+
+| Option   | Type     | Description                                                        | Default               |
+| -------- | -------- | ------------------------------------------------------------------ | --------------------- |
+| `format` | `string` | Each `#` becomes a random digit. Other characters stay as written. | `'+1 (202) 555-01##'` |
+
+Custom formats are not checked against numbering plans.
 
 ## `person`
 
